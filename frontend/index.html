@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Agentic AI Session Studio - LLM chat with ClickHouse telemetry" />
+  <title>Agentic AI Session Studio</title>
+  
+  <!-- Google Fonts for better typography -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  
+  <link rel="stylesheet" href="/static/styles.css" />
+</head>
+<body>
+  <div id="app">
+    <header>
+      <h1>Agentic AI Session Studio</h1>
+      <p>LLM chat + ClickHouse telemetry (minimal demo)</p>
+    </header>
+    
+    <main>
+      <section id="left-pane" aria-label="Chat Interface">
+        <div class="card">
+          <h2>Chat</h2>
+          <div id="chat-window" role="log" aria-live="polite" aria-label="Chat messages"></div>
+          <div id="chat-input-row">
+            <input 
+              id="chat-input" 
+              type="text" 
+              placeholder="Type a message..." 
+              aria-label="Chat message input"
+              autocomplete="off"
+            />
+            <button id="send-btn" aria-label="Send message">Send</button>
+          </div>
+        </div>
+      </section>
+      
+      <section id="right-pane" aria-label="Sessions and Upload">
+        <div class="card">
+          <h2>Sessions</h2>
+          <!-- Buttons Row -->
+          <div style="display: flex; gap: 8px; margin-bottom: 10px;">
+            <button id="refresh-sessions" aria-label="Refresh sessions list">Refresh</button>
+            <button id="new-session" aria-label="Start new session">New Session</button>
+          </div>
+          <!-- Session list -->
+          <ul id="session-list" role="list" aria-label="Session history"></ul>
+        </div>
+        
+        <div class="upload-container">
+          <h3>Upload CSV</h3>
+          <input 
+            id="csvFile" 
+            type="file" 
+            accept=".csv"
+            aria-label="Select CSV file to upload"
+          />
+          <button onclick="uploadCSV()" aria-label="Upload selected CSV file">Upload</button>
+          <p id="uploadStatus" role="status" aria-live="polite"></p>
+        </div>
+      </section>
+    </main>
+  </div>
+  
+  <script src="/static/app.js"></script>
+</body>
+</html>

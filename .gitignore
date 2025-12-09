@@ -1,0 +1,42 @@
+# --- Python ---
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+*.pkl
+
+# --- Virtual Environment ---
+.venv/
+venv/
+ENV/
+env/
+
+# --- Environment Variables ---
+.env
+.env.local
+.env.*.local
+
+# --- IDE / Editor ---
+.vscode/
+.idea/
+
+# --- Byte-compiled / C extensions ---
+*.so
+
+# --- Logs ---
+*.log
+
+# --- Build artifacts ---
+build/
+dist/
+*.egg-info/
+
+# --- OS files ---
+.DS_Store
+Thumbs.db
+
+# --- FastAPI / Uvicorn reload temp ---
+*.pid
+
+# --- Frontend build cache (if applicable) ---
+node_modules/
